@@ -239,8 +239,8 @@ def test_ui_tabbed_studio_inspector():
     assert 'statStyleQuick' in html
 
 
-def test_ui_welcome_intro_overlay():
-    """Verify cinematic welcome intro overlay, quantum audio engine, and studio transition."""
+def test_ui_welcome_splash_and_sound_engine():
+    """The splash is skippable and sound is user-controlled and gesture-unlocked."""
     html = index()
     assert 'welcomeIntroOverlay' in html
     assert 'Welcome to DocuDoctor' in html
@@ -251,35 +251,48 @@ def test_ui_welcome_intro_overlay():
     assert 'studio-revealed' in html
     assert 'welcome-exit-warp' in html
     assert 'codeEditorPanel' in html
-    assert 'editor-scanline-active' in html
-    assert 'playCinematicSweep' in html
-    assert 'playQuantumChime' in html
-    assert 'playSciFiTick' in html
-    assert 'playCyberpunkRiser' in html
-    assert 'playCyberpunkImpact' in html
-    assert 'playCyberpunkTick' in html
-    assert 'makeDistortionCurve' in html
-    assert 'createNoiseBuffer' in html
-    assert 'masterCompressor' in html
-    assert 'unlockAudioAndPlay' in html
-    assert 'startSyncedBootSequence' in html
-    assert 'unlockAudioAndStart' in html
-    assert 'userInitiatedBoot' in html
-    assert 'standbyLaunchWrapper' in html
-    assert 'standbyLaunchBtn' in html
-    assert 'sfxToggleBtn' not in html
-    assert 'DIAGNOSTICS' not in html
-    assert 'CLICK ANYWHERE TO SKIP' not in html
-    assert 'onclick="dismissWelcomeIntro()"' not in html
+    assert 'prefers-reduced-motion' in html
+    # Sound effects: visible toggle, persisted, never queued while the context is suspended.
+    assert 'soundToggleBtn' in html
+    assert 'docudoctor_sfx' in html
+    assert 'const Sfx' in html
+    assert "c.state !== 'running'" in html
+    for name in ('click', 'detect', 'start', 'success', 'heal', 'warn', 'error'):
+        assert f"{name}:" in html
 
-    # Verify no language chips or SFX controls in welcome overlay
-    overlay_html = html.split('id="welcomeIntroOverlay"')[1].split('<!-- ════════════════════════ MAIN WORKSPACE WRAPPER')[0]
-    assert '🐍 Python' not in overlay_html
-    assert '⚡ C / C++' not in overlay_html
-    assert '☕ Java' not in overlay_html
-    assert '🧠 Gemini AI' not in overlay_html
-    assert 'sfxToggleBtn' not in overlay_html
-    assert 'DIAGNOSTICS' not in overlay_html
+
+def test_ui_loading_states():
+    """Audit/heal/AI review show real loading feedback instead of a frozen UI."""
+    html = index()
+    assert 'id="topProgress"' in html
+    assert 'is-loading' in html
+    assert 'scanning' in html
+    assert 'skeleton' in html
+    assert 'beginBusy' in html and 'endBusy' in html
+
+
+def test_ui_language_detection_on_paste():
+    html = index()
+    assert "addEventListener('paste'" in html
+    assert 'detectLanguage' in html
+    assert '_detectCore' in html
+    assert 'id="detectedLangPod"' in html
+    assert 'id="detectedLangConf"' in html
+    assert 'id="languageSelect"' in html
+
+
+def test_ui_newlines_are_not_double_escaped():
+    """Regression: '\\\\n' (two backslashes) in the JS made line numbers and diffs break."""
+    html = index()
+    assert "split('\\\\n')" not in html
+    assert "split('\\n')" in html
+
+
+def test_ui_static_assets_are_inlined():
+    html = index()
+    assert '<!--INLINE_' not in html
+    assert html.count('<script>') == html.count('</script>')
+    assert 'const SAMPLES' in html and 'const LANG_CONFIG' in html
 
 
 def test_ui_title_bar_and_favicon():

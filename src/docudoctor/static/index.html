@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>DocuDoctor • Multi-Language Code Health &amp; Docstring Engine</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23060913%22%2F%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%230b1329%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23180b2b%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2322d3ee%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2306b6d4%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22p%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23c084fc%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%239333ea%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2216%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%222.5%22%20stroke-opacity%3D%220.8%22%2F%3E%3Cpath%20d%3D%22M20%2022L12%2032l8%2010%22%20fill%3D%22none%22%20stroke%3D%22url(%23c)%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M44%2022l8%2010-8%2010%22%20fill%3D%22none%22%20stroke%3D%22url(%23p)%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2032h5l3-9%204%2018%203-9h5%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2213%22%20r%3D%223.5%22%20fill%3D%22%23c084fc%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="alternate icon" href="/favicon.ico">
+  <script>
+    /* Apply the saved theme before first paint to avoid a flash. */
+    (function () {
+      try {
+        var pref = localStorage.getItem('docudoctor_theme') || 'system';
+        var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+<!--INLINE_CSS-->
+  </style>
+</head>
+<body>
+
+  <!-- Shared logo symbol -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060913"/><stop offset=".5" stop-color="#0b1329"/><stop offset="1" stop-color="#180b2b"/></linearGradient>
+      <linearGradient id="lg-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+      <linearGradient id="lg-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#9333ea"/></linearGradient>
+      <symbol id="dd-logo" viewBox="0 0 64 64">
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg-bg)" stroke="#22d3ee" stroke-width="2.5" stroke-opacity=".8"/>
+        <path d="M20 22L12 32l8 10" fill="none" stroke="url(#lg-c)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M44 22l8 10-8 10" fill="none" stroke="url(#lg-p)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 32h5l3-9 4 18 3-9h5" fill="none" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="13" r="3.5" fill="#c084fc"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="topProgress" role="progressbar" aria-label="Working"></div>
+
+  <!-- ════════════════ WELCOME SPLASH (first visit per session, click or press a key to skip) ════════════════ -->
+  <div id="welcomeIntroOverlay" role="dialog" aria-label="Welcome to DocuDoctor">
+    <svg class="splash-logo"><use href="#dd-logo"/></svg>
+    <h2 class="splash-title">Welcome to <span>DocuDoctor</span></h2>
+    <p class="splash-sub">Multi-language code health, complexity &amp; docstring engine</p>
+    <div class="splash-bar"><i id="welcomeProgressBar"></i></div>
+    <div class="splash-status" id="welcomeProgressText">Starting up…</div>
+    <div class="splash-skip">Click or press any key to skip</div>
+  </div>
+
+  <!-- ════════════════════════ MAIN WORKSPACE WRAPPER ════════════════════════ -->
+  <div id="mainWorkspaceApp">
+
+    <header class="topbar">
+      <div class="brand">
+        <svg><use href="#dd-logo"/></svg>
+        <div>
+          <h1>Docu<span>Doctor</span></h1>
+          <p>Multi-language code health &amp; AI docstring engine</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="soundToggleBtn" type="button" aria-pressed="true" aria-label="Toggle sound effects" title="Sound effects">
+          <svg id="sfxIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M18.5 5.5a9 9 0 010 13"/></svg>
+          <svg id="sfxIconOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+          <span id="sfxLabel">Sound on</span>
+        </button>
+
+        <div class="menu-wrap">
+          <button class="icon-btn" id="themeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose theme">
+            <span id="themeBtnIcon">🌙</span><span id="themeBtnLabel">Theme</span>
+          </button>
+          <div class="menu" id="themeMenu" role="menu">
+            <button type="button" id="themeOptSystem" role="menuitem"><span>💻</span> System <span class="tick">✓</span></button>
+            <button type="button" id="themeOptDark" role="menuitem"><span>🌙</span> Dark <span class="tick">✓</span></button>
+            <button type="button" id="themeOptLight" role="menuitem"><span>☀️</span> Light <span class="tick">✓</span></button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/prasunkrghosh-18/docudoctor" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="workspace">
+
+      <!-- ═══════════════ LEFT: EDITOR ═══════════════ -->
+      <section class="col">
+        <div class="card" id="codeEditorPanel">
+          <div class="editor-head">
+            <div class="file-tab" id="fileTab">
+              <span class="dot"></span>
+              <span id="fileIcon">📄</span>
+              <span id="fileNameDisplay">untitled</span>
+            </div>
+
+            <div class="lang-pod blank" id="detectedLangPod" title="Language is detected automatically when you paste code">
+              <span class="pulse"></span>
+              <span class="lbl">Detected</span>
+              <span class="name" id="detectedLangText">Awaiting code</span>
+              <span class="conf hidden" id="detectedLangConf"></span>
+              <span class="lock hidden" id="detectedLangLock">Manual</span>
+            </div>
+
+            <select class="select" id="languageSelect" aria-label="Language (override auto-detection)"></select>
+            <select class="select" id="docStyle" aria-label="Docstring style"></select>
+          </div>
+
+          <div class="editor-toolbar">
+            <button class="tool-btn" type="button" id="uploadBtn">📁 Upload file</button>
+            <button class="tool-btn" type="button" id="exampleBtn">✨ Try an example</button>
+            <button class="tool-btn" type="button" id="clearBtn">🗑 Clear</button>
+            <input type="file" id="fileInput" class="hidden" accept=".py,.pyw,.c,.h,.cpp,.hpp,.cc,.cxx,.java,.js,.mjs,.jsx,.ts,.tsx,.go,.rs,.cs,.php,.rb,.swift,.kt,.kts,.dart,.scala,.r,.sql,.sh,.bash,.ps1,.pl,.lua,.hs,.ex,.exs,.jl,.sol,.m,.groovy,.html,.css,.scss,.yml,.yaml,.json,.txt">
+          </div>
+
+          <div class="editor-wrap" id="editorWrap">
+            <div class="gutter" id="gutter" aria-hidden="true"><div>1</div></div>
+            <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Code editor" placeholder=""></textarea>
+            <div class="editor-empty" id="editorEmpty">
+              <b>Paste your code here</b>
+              <span>The language is detected automatically — or drop a file</span>
+              <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to audit</span>
+            </div>
+          </div>
+
+          <div class="statusbar">
+            <span id="statusBarLang">BLANK</span>
+            <span>UTF-8</span>
+            <span>Spaces: 4</span>
+            <span class="sp" id="lineCountDisplay">Lines: 1</span>
+            <span id="charCountDisplay">Chars: 0</span>
+          </div>
+
+          <div class="actionbar">
+            <button class="btn primary" type="button" id="auditBtn"><span class="spin"></span><span class="btn-ico">🔍</span><span>Audit code</span></button>
+            <button class="btn heal" type="button" id="healBtn"><span class="spin"></span><span class="btn-ico">⚡</span><span>Total healer</span></button>
+            <button class="btn" type="button" id="reportBtn"><span class="spin"></span><span class="btn-ico">📄</span><span>Report</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════ RIGHT: RESULTS ═══════════════ -->
+      <section class="col">
+
+        <div class="card">
+          <div class="hero">
+            <div class="ring" id="scoreRing">
+              <svg viewBox="0 0 120 120">
+                <circle class="track" cx="60" cy="60" r="52" pathLength="100"/>
+                <circle class="bar" id="circleProgress" cx="60" cy="60" r="52" pathLength="100"/>
+              </svg>
+              <div class="center"><span class="num" id="scoreVal">--</span><span class="sub">/ 100</span></div>
+            </div>
+            <div class="hero-info">
+              <h2>Code health</h2>
+              <div class="grade-line">
+                <span id="gradeLetter">?</span>
+                <span id="gradeBadge">Awaiting code</span>
+              </div>
+              <p class="stage" id="stageText">Paste code to begin.</p>
+            </div>
+          </div>
+          <div class="chips">
+            <div class="chip"><div class="k">Functions</div><div class="v" id="statFuncsQuick">--</div></div>
+            <div class="chip"><div class="k">Maintainability</div><div class="v" id="statMiQuick">--</div></div>
+            <div class="chip"><div class="k">Complexity</div><div class="v" id="statComplexityQuick">--</div></div>
+            <div class="chip"><div class="k">Style</div><div class="v" id="statStyleQuick">--</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn tab-btn-active" id="tabBtnIssues" role="tab" type="button" onclick="switchRightTab('issues')">🐛 Issues <span class="tab-badge" id="tabCountIssues">0</span></button>
+            <button class="tab-btn" id="tabBtnComplexity" role="tab" type="button" onclick="switchRightTab('complexity')">⏱ Complexity <span class="tab-badge" id="tabBadgeComplexity">--</span></button>
+            <button class="tab-btn" id="tabBtnStyle" role="tab" type="button" onclick="switchRightTab('style')">🎨 Style <span class="tab-badge" id="tabBadgeStyle">--</span></button>
+            <button class="tab-btn" id="tabBtnAiReview" role="tab" type="button" onclick="switchRightTab('aiReview')">🧠 AI review</button>
+            <button class="tab-btn" id="tabBtnMetrics" role="tab" type="button" onclick="switchRightTab('metrics')">📊 Metrics</button>
+          </div>
+
+          <!-- Issues -->
+          <div class="pane flex" id="tabPaneIssues" role="tabpanel">
+            <div class="filters">
+              <button class="filter active" type="button" id="filterAll" onclick="setFilter('all')">All (<span id="countAll">0</span>)</button>
+              <button class="filter" type="button" id="filterError" onclick="setFilter('error')">Errors (<span id="countError">0</span>)</button>
+              <button class="filter" type="button" id="filterWarning" onclick="setFilter('warning')">Warnings (<span id="countWarning">0</span>)</button>
+              <span class="count-badge" id="issueCountBadge">0 issues</span>
+            </div>
+            <div id="issuesContainer"></div>
+          </div>
+
+          <!-- Complexity -->
+          <div class="pane" id="tabPaneComplexity" role="tabpanel">
+            <div class="panel">
+              <h4>Big-O complexity bounds</h4>
+              <p>Worst-case time and memory scaling, estimated from the code structure.</p>
+              <div class="big-o" style="margin-top:10px">
+                <span class="pill" id="overallTimeBig">Time: --</span>
+                <span class="pill space" id="overallSpaceBig">Space: --</span>
+              </div>
+            </div>
+            <div class="scale" id="speedScale"></div>
+            <div class="sec-title">Per function</div>
+            <div id="complexityFnList"></div>
+          </div>
+
+          <!-- Style -->
+          <div class="pane" id="tabPaneStyle" role="tabpanel">
+            <div class="panel">
+              <h4>Code style &amp; linting</h4>
+              <div class="score-line"><b id="styleScoreVal">--</b><span class="grade-badge" id="styleGradeBadge">Grade -</span></div>
+              <div class="meter" style="margin-top:8px"><i id="styleScoreBar"></i></div>
+              <div class="kpis" style="margin-top:12px">
+                <div class="kpi"><div class="k">Naming</div><div class="v" id="styleNaming">--</div></div>
+                <div class="kpi"><div class="k">Structure</div><div class="v" id="styleStructure">--</div></div>
+                <div class="kpi"><div class="k">Formatting</div><div class="v" id="styleFormat">--</div></div>
+                <div class="kpi"><div class="k">Total items</div><div class="v" id="styleTotal">--</div></div>
+              </div>
+            </div>
+            <div id="styleIssueList"></div>
+          </div>
+
+          <!-- AI review -->
+          <div class="pane" id="tabPaneAiReview" role="tabpanel">
+            <div class="row" style="justify-content:space-between">
+              <div>
+                <div style="font-weight:700">Semantic AI code review</div>
+                <div style="font-size:12px;color:var(--text-faint)">Architecture, bug risk &amp; optimization audit</div>
+              </div>
+              <button class="btn sm primary" type="button" id="runAiReviewBtn"><span class="spin"></span><span class="btn-ico">🚀</span><span>Run review</span></button>
+            </div>
+            <div id="aiReviewOutput"></div>
+          </div>
+
+          <!-- Metrics -->
+          <div class="pane" id="tabPaneMetrics" role="tabpanel">
+            <div class="panel">
+              <h4>Maintainability index</h4>
+              <div class="score-line"><b id="statMaintainability">-- / 100</b><span class="grade-badge" id="statMiGrade">Grade -</span></div>
+              <div class="meter" style="margin-top:8px"><i id="miBar"></i></div>
+              <p style="margin-top:8px">Volume + complexity + defect density. 80 or above (Grade A) means easy refactoring and low technical debt.</p>
+            </div>
+            <div class="panel">
+              <h4>Cyclomatic decision paths</h4>
+              <div class="score-line"><b id="statComplexity">--</b><span class="grade-badge" id="complexityStatus">Awaiting audit</span></div>
+              <p style="margin-top:8px">Average independent branches per function. Aim for 5 or fewer; split bigger functions into helpers.</p>
+            </div>
+            <div class="kpis">
+              <div class="kpi"><div class="k">Total functions</div><div class="v" id="statFuncs">--</div></div>
+              <div class="kpi"><div class="k">Documented</div><div class="v" id="statDocs">--</div></div>
+              <div class="kpi"><div class="k">Typed returns</div><div class="v" id="statTyped">--</div></div>
+              <div class="kpi"><div class="k">Doc coverage</div><div class="v" id="statCoverage">--</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card hidden" id="diffSection">
+          <div class="diff-head">
+            <h3>Proposed patch &amp; diff preview</h3>
+            <span class="diff-summary" id="diffSummary"></span>
+            <button class="btn sm" type="button" id="undoBtn">↩ Undo</button>
+            <button class="btn sm" type="button" id="downloadBtn">📥 Download</button>
+            <button class="btn sm" type="button" id="diffReportBtn">📄 Report</button>
+            <button class="btn sm" type="button" id="copyBtn">📋 Copy</button>
+          </div>
+          <div class="diff-body" id="diffOutput"></div>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="footer">
+      Built by <a href="https://github.com/prasunkrghosh-18" target="_blank" rel="noopener">Prasun Kumar Ghosh</a> ·
+      <a href="https://github.com/prasunkrghosh-18/docudoctor" target="_blank" rel="noopener">⭐ Star DocuDoctor on GitHub</a> ·
+      Supports Python, C, C++, Java and 28 more languages
+    </footer>
+  </div>
+
+  <div id="toastBox" aria-live="polite"></div>
+
+  <script>
+<!--INLINE_JS-->
+  </script>
+</body>
+</html>
